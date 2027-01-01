@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cherry Cup Café</title>
+<meta name="claude:search" content="Online store for a sample café called Cherry Cup. Browse drinks, bakes and breakfast, filter and sort the menu, save favourites, fill a basket and go through a demo checkout. Pink, espresso brown and red with an illustrated counter. A café e-commerce shop in the style of a large online store, built with HTML and CSS only.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Drawings, reused everywhere with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="espresso" viewBox="0 0 200 160"><g transform="translate(20 22) scale(.8)"><ellipse cx="100" cy="134" rx="66" ry="10" fill="#0003"/><ellipse cx="100" cy="128" rx="62" ry="10" fill="#f3d9d2"/><path d="M144 68c30-6 32 34-8 34" fill="none" stroke="#fff" stroke-width="10"/><path d="M50 56h100c0 42-14 68-36 70H86C64 124 50 98 50 56z" fill="#fff"/><path d="M128 56h22c0 42-14 68-36 70h-10c18-10 24-36 24-70z" fill="#0002"/><ellipse cx="100" cy="56" rx="50" ry="13" fill="#f3d9d2"/><ellipse cx="100" cy="58" rx="43" ry="9" fill="#4a1d10"/><ellipse cx="94" cy="57" rx="28" ry="5" fill="#b4672c"/><path d="M84 34c-8-8 8-12 0-22M104 34c-8-8 8-14 0-26M124 34c-8-8 8-12 0-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g></symbol>
+  <symbol id="flatwhite" viewBox="0 0 200 160"><ellipse cx="100" cy="134" rx="66" ry="10" fill="#0003"/><ellipse cx="100" cy="128" rx="62" ry="10" fill="#ff8d7c"/><path d="M144 68c30-6 32 34-8 34" fill="none" stroke="#e22b1f" stroke-width="10"/><path d="M50 56h100c0 42-14 68-36 70H86C64 124 50 98 50 56z" fill="#e22b1f"/><path d="M128 56h22c0 42-14 68-36 70h-10c18-10 24-36 24-70z" fill="#0002"/><ellipse cx="100" cy="56" rx="50" ry="13" fill="#ff8d7c"/><ellipse cx="100" cy="57" rx="44" ry="10" fill="#a8622f"/><path d="M100 65c-26-6-22-15-11-14 6 0 9 3 11 5 2-2 5-5 11-5 11-1 15 8-11 14z" fill="#fff3e2"/><path d="M84 34c-8-8 8-12 0-22M104 34c-8-8 8-14 0-26M124 34c-8-8 8-12 0-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="iced" viewBox="0 0 200 160"><ellipse cx="102" cy="146" rx="44" ry="7" fill="#0003"/><path d="M118 6l-14 60" stroke="#e22b1f" stroke-width="7" stroke-linecap="round"/><path d="M62 30h76l-10 114H72z" fill="#fff8"/><path d="M65 62h70l-7 78H72z" fill="#f6e3cf"/><path d="M64 46h72l-3 40c-20 12-44-8-66 4z" fill="#7a3a1b"/><g fill="#fff" opacity=".65"><rect x="74" y="42" width="20" height="20" rx="4" transform="rotate(-12 84 52)"/><rect x="102" y="46" width="20" height="20" rx="4" transform="rotate(14 112 56)"/><rect x="86" y="66" width="18" height="18" rx="4"/></g><path d="M74 38l7 96" stroke="#fff" stroke-width="4" opacity=".7"/></symbol>
+  <symbol id="chai" viewBox="0 0 200 160"><ellipse cx="96" cy="142" rx="48" ry="8" fill="#0003"/><path d="M58 40h76l-8 48 6 50H60l6-50z" fill="#fff6"/><path d="M61 54h70l-6 34 5 46H63l5-46z" fill="#c8803f"/><path d="M112 54h19l-6 34 5 46h-16l-4-46z" fill="#0002"/><ellipse cx="96" cy="54" rx="35" ry="7" fill="#e5b06f"/><path d="M68 46l6 42-4 40" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><g transform="translate(-6 -4)"><path d="M84 34c-8-8 8-12 0-22M104 34c-8-8 8-14 0-26M124 34c-8-8 8-12 0-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g><g fill="#6b2f16"><rect x="138" y="126" width="46" height="8" rx="4" transform="rotate(-14 160 130)"/><rect x="140" y="136" width="44" height="8" rx="4"/></g></symbol>
+  <symbol id="mint" viewBox="0 0 200 160"><ellipse cx="96" cy="142" rx="46" ry="8" fill="#0003"/><path d="M134 62c30-4 28 46-4 44" fill="none" stroke="#fff" stroke-width="8"/><path d="M56 40h80v84c0 12-8 16-16 16H72c-8 0-16-4-16-16z" fill="#fff9"/><path d="M60 58h72v64c0 10-6 14-14 14H74c-8 0-14-4-14-14z" fill="#cfe08a"/><g transform="translate(66 96) rotate(-30)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(92 118) rotate(-50)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(84 82) rotate(20)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(74 42) rotate(-40)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#58b565"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(96 44) rotate(-75)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(102 44) rotate(-20)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#58b565"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><path d="M66 50v74" stroke="#fff" stroke-width="4" opacity=".7"/></symbol>
+  <symbol id="croissant" viewBox="0 0 200 160"><ellipse cx="100" cy="128" rx="78" ry="10" fill="#0003"/><path d="M18 118c-6-46 34-82 82-82s88 36 82 82c-2 10-16 10-22 2-12-20-32-30-60-30s-48 10-60 30c-6 8-20 8-22-2z" fill="#d98a35"/><path d="M62 46c8 12 12 28 12 48 8-3 16-4 26-4s18 1 26 4c0-20 4-36 12-48-22-13-54-13-76 0z" fill="#eda84e"/><path d="M36 64c10 8 16 22 16 42M164 64c-10 8-16 22-16 42M62 46c8 12 12 28 12 48M138 46c-8 12-12 28-12 48" fill="none" stroke="#a65a1c" stroke-width="5" stroke-linecap="round"/><path d="M80 48c12-4 28-4 40 0" stroke="#ffd68f" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="pie" viewBox="0 0 200 160"><ellipse cx="102" cy="134" rx="84" ry="10" fill="#0003"/><path d="M20 84l140-40c14 8 20 22 20 36v14L20 110z" fill="#c9202f"/><path d="M20 102l160-22v28L24 130z" fill="#dd9644"/><circle cx="60" cy="96" r="9" fill="#8d0d22"/><circle cx="58" cy="94" r="2.7" fill="#fff9"/><circle cx="86" cy="91" r="9" fill="#8d0d22"/><circle cx="84" cy="89" r="2.7" fill="#fff9"/><circle cx="112" cy="86" r="9" fill="#8d0d22"/><circle cx="110" cy="84" r="2.7" fill="#fff9"/><circle cx="140" cy="80" r="9" fill="#8d0d22"/><circle cx="138" cy="78" r="2.7" fill="#fff9"/><circle cx="162" cy="76" r="9" fill="#8d0d22"/><circle cx="160" cy="74" r="2.7" fill="#fff9"/><path d="M20 84L158 40c8 2 18 14 22 30L20 92z" fill="#f0b25c"/><path d="M58 73l26 10M90 62l32 14M122 52l34 16M50 86l38-25M90 81l34-32M128 76l26-34" stroke="#c97b2c" stroke-width="5"/><path d="M158 40c12 2 22 18 23 32" fill="none" stroke="#c97b2c" stroke-width="11" stroke-linecap="round"/></symbol>
+  <symbol id="muffin" viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="50" ry="8" fill="#0003"/><path d="M52 82h96l-14 58H66z" fill="#e22b1f"/><path d="M68 84l8 56M84 84l5 56M100 84v56M116 84l-5 56M132 84l-8 56" stroke="#a5140f" stroke-width="4"/><path d="M42 84c-10-18 6-30 14-32 6-22 26-30 44-30s38 8 44 30c8 2 24 14 14 32-6 8-110 8-116 0z" fill="#dc9a4b"/><path d="M118 25c14 4 23 13 26 27 8 2 24 14 14 32-4 5-22 6-40 6 20-16 18-44 0-65z" fill="#b87430"/><circle cx="74" cy="56" r="8" fill="#35418f"/><circle cx="72" cy="54" r="2.4" fill="#fff9"/><circle cx="98" cy="40" r="8" fill="#35418f"/><circle cx="96" cy="38" r="2.4" fill="#fff9"/><circle cx="122" cy="60" r="8" fill="#35418f"/><circle cx="120" cy="58" r="2.4" fill="#fff9"/><circle cx="98" cy="70" r="8" fill="#35418f"/><circle cx="96" cy="68" r="2.4" fill="#fff9"/><circle cx="64" cy="76" r="8" fill="#35418f"/><circle cx="62" cy="74" r="2.4" fill="#fff9"/><circle cx="140" cy="76" r="8" fill="#35418f"/><circle cx="138" cy="74" r="2.4" fill="#fff9"/></symbol>
+  <symbol id="toast" viewBox="0 0 200 160"><ellipse cx="100" cy="134" rx="82" ry="12" fill="#fff"/><ellipse cx="100" cy="130" rx="70" ry="8" fill="#0002"/><path d="M34 62c-14-22 12-36 34-32h70c26-4 42 14 28 32v58c0 8-4 10-10 10H44c-6 0-10-2-10-10z" fill="#a85f25"/><path d="M42 62c-10-16 8-26 26-24h68c20-2 32 10 22 24v54c0 5-3 7-7 7H49c-4 0-7-2-7-7z" fill="#f2c98a"/><path d="M50 62c-4-12 12-18 24-14 20-6 40 2 58-2 18-2 24 10 18 22 4 16 2 34-4 44-22 8-36-2-54 4-16 4-34 4-40-4-2-16 2-32-2-50z" fill="#9fc24a"/><g fill="#fff" stroke="#e0336b" stroke-width="5"><circle cx="78" cy="68" r="12"/><circle cx="102" cy="88" r="12"/><circle cx="126" cy="66" r="12"/></g><g fill="#e22b1f"><circle cx="70" cy="96" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="130" cy="96" r="3"/><circle cx="84" cy="106" r="3"/><circle cx="142" cy="84" r="3"/></g></symbol>
+  <symbol id="granola" viewBox="0 0 200 160"><ellipse cx="100" cy="140" rx="60" ry="9" fill="#0003"/><path d="M26 66h148c0 44-30 72-56 74H82c-26-2-56-30-56-74z" fill="#fff"/><path d="M140 66h34c0 44-30 72-56 74h-16c24-12 38-40 38-74z" fill="#0002"/><ellipse cx="100" cy="66" rx="74" ry="19" fill="#f4d8d3"/><ellipse cx="100" cy="66" rx="66" ry="14" fill="#fffaf2"/><g fill="#c47f35"><ellipse cx="54" cy="64" rx="9" ry="5" transform="rotate(20 54 64)"/><ellipse cx="70" cy="58" rx="9" ry="5" transform="rotate(-20 70 58)"/><ellipse cx="66" cy="70" rx="9" ry="5" transform="rotate(10 66 70)"/><ellipse cx="86" cy="62" rx="9" ry="5" transform="rotate(40 86 62)"/><ellipse cx="84" cy="74" rx="9" ry="5" transform="rotate(-10 84 74)"/><ellipse cx="100" cy="56" rx="9" ry="5" transform="rotate(0 100 56)"/><ellipse cx="48" cy="70" rx="9" ry="5" transform="rotate(0 48 70)"/></g><circle cx="112" cy="66" r="8" fill="#c9202f"/><circle cx="110" cy="64" r="2.4" fill="#fff9"/><circle cx="126" cy="60" r="8" fill="#c9202f"/><circle cx="124" cy="58" r="2.4" fill="#fff9"/><circle cx="140" cy="68" r="8" fill="#c9202f"/><circle cx="138" cy="66" r="2.4" fill="#fff9"/><circle cx="118" cy="75" r="6" fill="#35418f"/><circle cx="116" cy="73" r="1.8" fill="#fff9"/><circle cx="134" cy="76" r="6" fill="#35418f"/><circle cx="132" cy="74" r="1.8" fill="#fff9"/><circle cx="150" cy="62" r="6" fill="#35418f"/><circle cx="148" cy="60" r="1.8" fill="#fff9"/><g transform="translate(112 54) rotate(-50)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g></symbol>
+  <symbol id="beans" viewBox="0 0 200 160"><ellipse cx="100" cy="146" rx="56" ry="8" fill="#0003"/><path d="M58 28h84l8 116H50z" fill="#3a1712"/><path d="M124 28h18l8 116h-22z" fill="#0004"/><path d="M58 10h84v20H58z" fill="#57271d"/><path d="M58 22h84" stroke="#e22b1f" stroke-width="5"/><rect x="66" y="54" width="64" height="62" rx="4" fill="#ffb8c6"/><path d="M88 92c0-16 8-22 18-28 0 12 4 18 6 26" fill="none" stroke="#3a1712" stroke-width="3"/><circle cx="88" cy="98" r="10" fill="#e22b1f"/><circle cx="86" cy="96" r="3.0" fill="#fff9"/><circle cx="110" cy="96" r="10" fill="#e22b1f"/><circle cx="108" cy="94" r="3.0" fill="#fff9"/><g transform="translate(160 142) rotate(20)"><ellipse rx="10" ry="7" fill="#7a3a1b"/><path d="M-9 0q9-5 18 0" stroke="#3a1712" stroke-width="2" fill="none"/></g><g transform="translate(176 134) rotate(-30)"><ellipse rx="10" ry="7" fill="#7a3a1b"/><path d="M-9 0q9-5 18 0" stroke="#3a1712" stroke-width="2" fill="none"/></g><g transform="translate(38 142) rotate(-20)"><ellipse rx="10" ry="7" fill="#7a3a1b"/><path d="M-9 0q9-5 18 0" stroke="#3a1712" stroke-width="2" fill="none"/></g></symbol>
+  <symbol id="mug" viewBox="0 0 200 160"><ellipse cx="98" cy="144" rx="56" ry="8" fill="#0003"/><path d="M136 56c44-8 44 60-2 56" fill="none" stroke="#ef8fa4" stroke-width="13"/><path d="M50 34h92v94c0 10-6 16-16 16H66c-10 0-16-6-16-16z" fill="#ffb8c6"/><path d="M120 34h22v94c0 10-6 16-16 16h-16c8-20 10-70 10-110z" fill="#ef8fa4"/><ellipse cx="96" cy="34" rx="46" ry="10" fill="#fff"/><ellipse cx="96" cy="36" rx="39" ry="7" fill="#4a1d10"/><path d="M80 98c0-20 10-26 20-34 0 14 4 20 6 30" fill="none" stroke="#3a1712" stroke-width="4"/><circle cx="80" cy="102" r="12" fill="#e22b1f"/><circle cx="78" cy="100" r="3.6" fill="#fff9"/><circle cx="106" cy="100" r="12" fill="#e22b1f"/><circle cx="104" cy="98" r="3.6" fill="#fff9"/></symbol>
+</svg>
+
+<!-- Empty forms: inputs elsewhere join them with form="...", so reset buttons can clear them -->
+<form id="shop" method="dialog"></form>
+<form id="promo" method="dialog"></form>
+
+<header>
+  <a class="logo" href="#top">Cherry Cup</a>
+  <nav><a href="#menu">Menu</a><a href="#how">How it works</a><a href="#visit">Visit</a></nav>
+</header>
+
+<!-- ===== Shop ===== -->
+<main id="home">
+<section class="hero" id="top">
+  <div><h1>Coffee, pie and breakfast, ready when you are</h1>
+  <p>Order from the counter online. Pick it up in about 15 minutes, or have it brought over for $4.</p>
+  <a class="btn" href="#menu">Start an order</a></div>
+  <svg class="scene" viewBox="0 0 800 520" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="A pink café counter with an espresso machine, a cherry pie and a cup of coffee">
+<rect width="800" height="520" fill="#ffb8c6"/>
+<rect x="70" y="80" width="290" height="250" rx="145" fill="#fff"/><clipPath id="win"><rect x="84" y="94" width="262" height="236" rx="131"/></clipPath>
+<g clip-path="url(#win)"><rect x="84" y="94" width="262" height="240" fill="#a9dcf2"/><circle cx="276" cy="160" r="28" fill="#fff3c0"/><path d="M84 240h50v-50h44v30h50v-60h54v46h70v130H84z" fill="#7fc0de"/><path d="M84 290c40-50 90-40 120-10 40-40 90-30 150 0v60H84z" fill="#4d9e5c"/></g><path d="M215 94v236M84 214h262" stroke="#fff" stroke-width="9"/>
+<path d="M430 176h1400" stroke="#3a1712" stroke-width="12"/><path d="M430 185h1400v9H430z" fill="#e796a7"/>
+<g><rect x="452" y="120" width="40" height="50" rx="5" fill="#fff"/><rect x="452" y="134" width="40" height="18" fill="#e22b1f"/><rect x="502" y="106" width="46" height="64" rx="6" fill="#3a1712"/><rect x="502" y="126" width="46" height="24" fill="#ffd34d"/><path d="M566 142h40l-4 28h-32z" fill="#fff"/><path d="M566 112h40l-4 28h-32z" fill="#f3d9d2"/><path d="M632 138h44l-6 32h-32z" fill="#2f6fd0"/><g transform="translate(654 138) rotate(-120)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(654 138) rotate(-60)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#58b565"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(654 138) rotate(-92)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(654 138) rotate(-20)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#58b565"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g><g transform="translate(654 138) rotate(-160)"><path d="M0 0c10-16 30-16 40 0-10 14-30 14-40 0z" fill="#3f9b4f"/><path d="M4 0h30" stroke="#226b35" stroke-width="2"/></g></g>
+<path d="M400 -400V38" stroke="#3a1712" stroke-width="4"/><path d="M354 82c0-60 92-60 92 0z" fill="#e22b1f"/><path d="M414 40c22 6 32 22 32 42h-22c0-18-3-32-10-42z" fill="#a5140f"/><ellipse cx="400" cy="82" rx="46" ry="7" fill="#ffe9a8"/><path d="M356 86h88l60 210h-208z" fill="#fff" opacity=".13"/><path d="M600 -400V12" stroke="#3a1712" stroke-width="4"/><path d="M554 56c0-60 92-60 92 0z" fill="#e22b1f"/><path d="M614 14c22 6 32 22 32 42h-22c0-18-3-32-10-42z" fill="#a5140f"/><ellipse cx="600" cy="56" rx="46" ry="7" fill="#ffe9a8"/><path d="M556 60h88l60 210h-208z" fill="#fff" opacity=".13"/>
+<g><path d="M440 262h270v150H440z" fill="#e22b1f"/><path d="M640 262h70v150h-70z" fill="#a5140f"/><rect x="424" y="236" width="302" height="34" rx="12" fill="#f4f0ee"/><path d="M424 256h302v4c0 6-5 10-12 10H436c-7 0-12-4-12-10z" fill="#c9bdb9"/><rect x="460" y="316" width="230" height="74" fill="#3a1712"/><rect x="448" y="388" width="254" height="24" rx="5" fill="#c9bdb9"/><circle cx="480" cy="292" r="11" fill="#fff"/><path d="M480 292l5-6" stroke="#3a1712" stroke-width="3"/><circle cx="512" cy="292" r="7" fill="#ffd34d"/><circle cx="534" cy="292" r="7" fill="#fff"/><g fill="#d9cfcb"><rect x="496" y="312" width="44" height="18" rx="4"/><rect x="606" y="312" width="44" height="18" rx="4"/></g><path d="M518 324h-54M628 324h54" stroke="#15090a" stroke-width="10" stroke-linecap="round"/><path d="M514 330v28M522 330v28M628 330v28" stroke="#7a3a1b" stroke-width="3"/><path d="M500 356h36l-5 32h-26zM610 356h36l-5 32h-26z" fill="#fff"/><path d="M470 236v-26h34v26zM516 236v-26h34v26zM562 236v-26h34v26z" fill="#fff"/><path d="M493 236v-26h11v26zM539 236v-26h11v26zM585 236v-26h11v26z" fill="#e5d5d0"/></g>
+<rect x="-2000" y="412" width="4000" height="22" fill="#fff"/><rect x="-2000" y="434" width="4000" height="86" fill="#3a1712"/><path d="M-2000 434h4000v10h-4000z" fill="#1f0b08"/>
+<g stroke="#57271d" stroke-width="3"><path d="M-2000 446v74"/><path d="M-1940 446v74"/><path d="M-1880 446v74"/><path d="M-1820 446v74"/><path d="M-1760 446v74"/><path d="M-1700 446v74"/><path d="M-1640 446v74"/><path d="M-1580 446v74"/><path d="M-1520 446v74"/><path d="M-1460 446v74"/><path d="M-1400 446v74"/><path d="M-1340 446v74"/><path d="M-1280 446v74"/><path d="M-1220 446v74"/><path d="M-1160 446v74"/><path d="M-1100 446v74"/><path d="M-1040 446v74"/><path d="M-980 446v74"/><path d="M-920 446v74"/><path d="M-860 446v74"/><path d="M-800 446v74"/><path d="M-740 446v74"/><path d="M-680 446v74"/><path d="M-620 446v74"/><path d="M-560 446v74"/><path d="M-500 446v74"/><path d="M-440 446v74"/><path d="M-380 446v74"/><path d="M-320 446v74"/><path d="M-260 446v74"/><path d="M-200 446v74"/><path d="M-140 446v74"/><path d="M-80 446v74"/><path d="M-20 446v74"/><path d="M40 446v74"/><path d="M100 446v74"/><path d="M160 446v74"/><path d="M220 446v74"/><path d="M280 446v74"/><path d="M340 446v74"/><path d="M400 446v74"/><path d="M460 446v74"/><path d="M520 446v74"/><path d="M580 446v74"/><path d="M640 446v74"/><path d="M700 446v74"/><path d="M760 446v74"/><path d="M820 446v74"/><path d="M880 446v74"/><path d="M940 446v74"/><path d="M1000 446v74"/><path d="M1060 446v74"/><path d="M1120 446v74"/><path d="M1180 446v74"/><path d="M1240 446v74"/><path d="M1300 446v74"/><path d="M1360 446v74"/><path d="M1420 446v74"/><path d="M1480 446v74"/><path d="M1540 446v74"/><path d="M1600 446v74"/><path d="M1660 446v74"/><path d="M1720 446v74"/><path d="M1780 446v74"/><path d="M1840 446v74"/><path d="M1900 446v74"/><path d="M1960 446v74"/></g>
+<g><ellipse cx="128" cy="414" rx="56" ry="7" fill="#d9cfcb"/><path d="M118 360h20v46h-20z" fill="#e5d5d0"/><ellipse cx="128" cy="358" rx="104" ry="11" fill="#fff"/><use href="#pie" x="28" y="222" width="200" height="160"/></g>
+<use href="#flatwhite" x="226" y="252" width="206" height="176"/>
+</svg>
+</section>
+
+<section class="shop" id="menu">
+<h2>The menu</h2>
+<form class="filters" id="filters" method="dialog">
+  <fieldset class="chips"><legend>Category</legend><label><input type="radio" name="cat" id="cat-all" checked>Everything</label><label><input type="radio" name="cat" id="cat-coffee">Coffee</label><label><input type="radio" name="cat" id="cat-tea">Tea</label><label><input type="radio" name="cat" id="cat-bakes">Bakes</label><label><input type="radio" name="cat" id="cat-breakfast">Breakfast</label><label><input type="radio" name="cat" id="cat-home">Take home</label></fieldset>
+  <fieldset><legend>Show only</legend>
+    <label><input type="checkbox" id="f-vegan">Vegan</label>
+    <label><input type="checkbox" id="f-decaf">Caffeine free</label>
+    <label><input type="checkbox" id="f-cheap">$5 and under</label>
+    <label><input type="checkbox" id="f-saved">Saved items</label></fieldset>
+  <fieldset><legend>Sort by</legend>
+    <label><input type="radio" name="sort" id="s-menu" checked>Menu order</label>
+    <label><input type="radio" name="sort" id="s-low">Price, low to high</label>
+    <label><input type="radio" name="sort" id="s-high">Price, high to low</label></fieldset>
+  <button type="reset">Clear filters</button>
+</form>
+<div class="grid">
+  <!-- Espresso -->
+  <article class="card coffee vegan" style="--p:3">
+    <input class="qty zero" type="radio" form="shop" name="p1" id="p1-0" aria-label="0 × Espresso" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p1" id="p1-1" aria-label="1 × Espresso" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p1" id="p1-2" aria-label="2 × Espresso" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p1" id="p1-3" aria-label="3 × Espresso" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p1" id="p1-4" aria-label="4 × Espresso" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p1" id="p1-5" aria-label="5 × Espresso" style="--n:5">
+    <div class="art r">
+      <button type="button" popovertarget="more1" aria-label="More about Espresso"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#espresso"/></svg></button>
+      <label class="save" title="Save Espresso"><input type="checkbox" form="shop" id="save1" aria-label="Save Espresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more1">Espresso</button></h3>
+    <p>Double shot, short and syrupy</p>
+    <div class="tags"><span>Vegan</span></div>
+    <div class="buy"><strong>$3</strong>
+<div class="step s1">
+  <span class="q q0"><label class="add" for="p1-1">Add to basket</label></span>
+  <span class="q q1"><label for="p1-0" title="One fewer Espresso">−</label><b>1</b><label for="p1-2" title="One more Espresso">+</label></span>
+  <span class="q q2"><label for="p1-1" title="One fewer Espresso">−</label><b>2</b><label for="p1-3" title="One more Espresso">+</label></span>
+  <span class="q q3"><label for="p1-2" title="One fewer Espresso">−</label><b>3</b><label for="p1-4" title="One more Espresso">+</label></span>
+  <span class="q q4"><label for="p1-3" title="One fewer Espresso">−</label><b>4</b><label for="p1-5" title="One more Espresso">+</label></span>
+  <span class="q q5"><label for="p1-4" title="One fewer Espresso">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Flat white -->
+  <article class="card coffee " style="--p:5">
+    <input class="qty zero" type="radio" form="shop" name="p2" id="p2-0" aria-label="0 × Flat white" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p2" id="p2-1" aria-label="1 × Flat white" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p2" id="p2-2" aria-label="2 × Flat white" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p2" id="p2-3" aria-label="3 × Flat white" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p2" id="p2-4" aria-label="4 × Flat white" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p2" id="p2-5" aria-label="5 × Flat white" style="--n:5">
+    <div class="art b">
+      <button type="button" popovertarget="more2" aria-label="More about Flat white"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#flatwhite"/></svg></button>
+      <label class="save" title="Save Flat white"><input type="checkbox" form="shop" id="save2" aria-label="Save Flat white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more2">Flat white</button></h3>
+    <p>Double shot under silky milk</p>
+    <div class="tags"></div>
+    <div class="buy"><strong>$5</strong>
+<div class="step s2">
+  <span class="q q0"><label class="add" for="p2-1">Add to basket</label></span>
+  <span class="q q1"><label for="p2-0" title="One fewer Flat white">−</label><b>1</b><label for="p2-2" title="One more Flat white">+</label></span>
+  <span class="q q2"><label for="p2-1" title="One fewer Flat white">−</label><b>2</b><label for="p2-3" title="One more Flat white">+</label></span>
+  <span class="q q3"><label for="p2-2" title="One fewer Flat white">−</label><b>3</b><label for="p2-4" title="One more Flat white">+</label></span>
+  <span class="q q4"><label for="p2-3" title="One fewer Flat white">−</label><b>4</b><label for="p2-5" title="One more Flat white">+</label></span>
+  <span class="q q5"><label for="p2-4" title="One fewer Flat white">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Iced latte -->
+  <article class="card coffee " style="--p:6">
+    <input class="qty zero" type="radio" form="shop" name="p3" id="p3-0" aria-label="0 × Iced latte" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p3" id="p3-1" aria-label="1 × Iced latte" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p3" id="p3-2" aria-label="2 × Iced latte" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p3" id="p3-3" aria-label="3 × Iced latte" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p3" id="p3-4" aria-label="4 × Iced latte" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p3" id="p3-5" aria-label="5 × Iced latte" style="--n:5">
+    <div class="art y">
+      <button type="button" popovertarget="more3" aria-label="More about Iced latte"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#iced"/></svg></button>
+      <label class="save" title="Save Iced latte"><input type="checkbox" form="shop" id="save3" aria-label="Save Iced latte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more3">Iced latte</button></h3>
+    <p>Espresso, cold milk, lots of ice</p>
+    <div class="tags"></div>
+    <div class="buy"><strong>$6</strong>
+<div class="step s3">
+  <span class="q q0"><label class="add" for="p3-1">Add to basket</label></span>
+  <span class="q q1"><label for="p3-0" title="One fewer Iced latte">−</label><b>1</b><label for="p3-2" title="One more Iced latte">+</label></span>
+  <span class="q q2"><label for="p3-1" title="One fewer Iced latte">−</label><b>2</b><label for="p3-3" title="One more Iced latte">+</label></span>
+  <span class="q q3"><label for="p3-2" title="One fewer Iced latte">−</label><b>3</b><label for="p3-4" title="One more Iced latte">+</label></span>
+  <span class="q q4"><label for="p3-3" title="One fewer Iced latte">−</label><b>4</b><label for="p3-5" title="One more Iced latte">+</label></span>
+  <span class="q q5"><label for="p3-4" title="One fewer Iced latte">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Masala chai -->
+  <article class="card tea " style="--p:4">
+    <input class="qty zero" type="radio" form="shop" name="p4" id="p4-0" aria-label="0 × Masala chai" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p4" id="p4-1" aria-label="1 × Masala chai" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p4" id="p4-2" aria-label="2 × Masala chai" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p4" id="p4-3" aria-label="3 × Masala chai" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p4" id="p4-4" aria-label="4 × Masala chai" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p4" id="p4-5" aria-label="5 × Masala chai" style="--n:5">
+    <div class="art p">
+      <button type="button" popovertarget="more4" aria-label="More about Masala chai"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#chai"/></svg></button>
+      <label class="save" title="Save Masala chai"><input type="checkbox" form="shop" id="save4" aria-label="Save Masala chai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more4">Masala chai</button></h3>
+    <p>Simmered with ginger and cardamom</p>
+    <div class="tags"></div>
+    <div class="buy"><strong>$4</strong>
+<div class="step s4">
+  <span class="q q0"><label class="add" for="p4-1">Add to basket</label></span>
+  <span class="q q1"><label for="p4-0" title="One fewer Masala chai">−</label><b>1</b><label for="p4-2" title="One more Masala chai">+</label></span>
+  <span class="q q2"><label for="p4-1" title="One fewer Masala chai">−</label><b>2</b><label for="p4-3" title="One more Masala chai">+</label></span>
+  <span class="q q3"><label for="p4-2" title="One fewer Masala chai">−</label><b>3</b><label for="p4-4" title="One more Masala chai">+</label></span>
+  <span class="q q4"><label for="p4-3" title="One fewer Masala chai">−</label><b>4</b><label for="p4-5" title="One more Masala chai">+</label></span>
+  <span class="q q5"><label for="p4-4" title="One fewer Masala chai">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Fresh mint tea -->
+  <article class="card tea vegan decaf" style="--p:4">
+    <input class="qty zero" type="radio" form="shop" name="p5" id="p5-0" aria-label="0 × Fresh mint tea" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p5" id="p5-1" aria-label="1 × Fresh mint tea" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p5" id="p5-2" aria-label="2 × Fresh mint tea" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p5" id="p5-3" aria-label="3 × Fresh mint tea" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p5" id="p5-4" aria-label="4 × Fresh mint tea" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p5" id="p5-5" aria-label="5 × Fresh mint tea" style="--n:5">
+    <div class="art w">
+      <button type="button" popovertarget="more5" aria-label="More about Fresh mint tea"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mint"/></svg></button>
+      <label class="save" title="Save Fresh mint tea"><input type="checkbox" form="shop" id="save5" aria-label="Save Fresh mint tea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more5">Fresh mint tea</button></h3>
+    <p>A whole handful of mint leaves</p>
+    <div class="tags"><span>Vegan</span><span>Caffeine free</span></div>
+    <div class="buy"><strong>$4</strong>
+<div class="step s5">
+  <span class="q q0"><label class="add" for="p5-1">Add to basket</label></span>
+  <span class="q q1"><label for="p5-0" title="One fewer Fresh mint tea">−</label><b>1</b><label for="p5-2" title="One more Fresh mint tea">+</label></span>
+  <span class="q q2"><label for="p5-1" title="One fewer Fresh mint tea">−</label><b>2</b><label for="p5-3" title="One more Fresh mint tea">+</label></span>
+  <span class="q q3"><label for="p5-2" title="One fewer Fresh mint tea">−</label><b>3</b><label for="p5-4" title="One more Fresh mint tea">+</label></span>
+  <span class="q q4"><label for="p5-3" title="One fewer Fresh mint tea">−</label><b>4</b><label for="p5-5" title="One more Fresh mint tea">+</label></span>
+  <span class="q q5"><label for="p5-4" title="One fewer Fresh mint tea">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Butter croissant -->
+  <article class="card bakes decaf" style="--p:4">
+    <input class="qty zero" type="radio" form="shop" name="p6" id="p6-0" aria-label="0 × Butter croissant" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p6" id="p6-1" aria-label="1 × Butter croissant" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p6" id="p6-2" aria-label="2 × Butter croissant" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p6" id="p6-3" aria-label="3 × Butter croissant" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p6" id="p6-4" aria-label="4 × Butter croissant" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p6" id="p6-5" aria-label="5 × Butter croissant" style="--n:5">
+    <div class="art b">
+      <button type="button" popovertarget="more6" aria-label="More about Butter croissant"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#croissant"/></svg></button>
+      <label class="save" title="Save Butter croissant"><input type="checkbox" form="shop" id="save6" aria-label="Save Butter croissant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more6">Butter croissant</button></h3>
+    <p>Baked every morning, very flaky</p>
+    <div class="tags"><span>Caffeine free</span></div>
+    <div class="buy"><strong>$4</strong>
+<div class="step s6">
+  <span class="q q0"><label class="add" for="p6-1">Add to basket</label></span>
+  <span class="q q1"><label for="p6-0" title="One fewer Butter croissant">−</label><b>1</b><label for="p6-2" title="One more Butter croissant">+</label></span>
+  <span class="q q2"><label for="p6-1" title="One fewer Butter croissant">−</label><b>2</b><label for="p6-3" title="One more Butter croissant">+</label></span>
+  <span class="q q3"><label for="p6-2" title="One fewer Butter croissant">−</label><b>3</b><label for="p6-4" title="One more Butter croissant">+</label></span>
+  <span class="q q4"><label for="p6-3" title="One fewer Butter croissant">−</label><b>4</b><label for="p6-5" title="One more Butter croissant">+</label></span>
+  <span class="q q5"><label for="p6-4" title="One fewer Butter croissant">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Cherry pie slice -->
+  <article class="card bakes decaf" style="--p:6">
+    <input class="qty zero" type="radio" form="shop" name="p7" id="p7-0" aria-label="0 × Cherry pie slice" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p7" id="p7-1" aria-label="1 × Cherry pie slice" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p7" id="p7-2" aria-label="2 × Cherry pie slice" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p7" id="p7-3" aria-label="3 × Cherry pie slice" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p7" id="p7-4" aria-label="4 × Cherry pie slice" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p7" id="p7-5" aria-label="5 × Cherry pie slice" style="--n:5">
+    <div class="art y">
+      <button type="button" popovertarget="more7" aria-label="More about Cherry pie slice"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#pie"/></svg></button>
+      <label class="save" title="Save Cherry pie slice"><input type="checkbox" form="shop" id="save7" aria-label="Save Cherry pie slice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more7">Cherry pie slice</button></h3>
+    <p>Sour cherries, lattice top</p>
+    <div class="tags"><span>Caffeine free</span></div>
+    <div class="buy"><strong>$6</strong>
+<div class="step s7">
+  <span class="q q0"><label class="add" for="p7-1">Add to basket</label></span>
+  <span class="q q1"><label for="p7-0" title="One fewer Cherry pie slice">−</label><b>1</b><label for="p7-2" title="One more Cherry pie slice">+</label></span>
+  <span class="q q2"><label for="p7-1" title="One fewer Cherry pie slice">−</label><b>2</b><label for="p7-3" title="One more Cherry pie slice">+</label></span>
+  <span class="q q3"><label for="p7-2" title="One fewer Cherry pie slice">−</label><b>3</b><label for="p7-4" title="One more Cherry pie slice">+</label></span>
+  <span class="q q4"><label for="p7-3" title="One fewer Cherry pie slice">−</label><b>4</b><label for="p7-5" title="One more Cherry pie slice">+</label></span>
+  <span class="q q5"><label for="p7-4" title="One fewer Cherry pie slice">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Blueberry muffin -->
+  <article class="card bakes vegan decaf" style="--p:4">
+    <input class="qty zero" type="radio" form="shop" name="p8" id="p8-0" aria-label="0 × Blueberry muffin" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p8" id="p8-1" aria-label="1 × Blueberry muffin" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p8" id="p8-2" aria-label="2 × Blueberry muffin" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p8" id="p8-3" aria-label="3 × Blueberry muffin" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p8" id="p8-4" aria-label="4 × Blueberry muffin" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p8" id="p8-5" aria-label="5 × Blueberry muffin" style="--n:5">
+    <div class="art p">
+      <button type="button" popovertarget="more8" aria-label="More about Blueberry muffin"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#muffin"/></svg></button>
+      <label class="save" title="Save Blueberry muffin"><input type="checkbox" form="shop" id="save8" aria-label="Save Blueberry muffin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more8">Blueberry muffin</button></h3>
+    <p>Oat milk batter, crunchy top</p>
+    <div class="tags"><span>Vegan</span><span>Caffeine free</span></div>
+    <div class="buy"><strong>$4</strong>
+<div class="step s8">
+  <span class="q q0"><label class="add" for="p8-1">Add to basket</label></span>
+  <span class="q q1"><label for="p8-0" title="One fewer Blueberry muffin">−</label><b>1</b><label for="p8-2" title="One more Blueberry muffin">+</label></span>
+  <span class="q q2"><label for="p8-1" title="One fewer Blueberry muffin">−</label><b>2</b><label for="p8-3" title="One more Blueberry muffin">+</label></span>
+  <span class="q q3"><label for="p8-2" title="One fewer Blueberry muffin">−</label><b>3</b><label for="p8-4" title="One more Blueberry muffin">+</label></span>
+  <span class="q q4"><label for="p8-3" title="One fewer Blueberry muffin">−</label><b>4</b><label for="p8-5" title="One more Blueberry muffin">+</label></span>
+  <span class="q q5"><label for="p8-4" title="One fewer Blueberry muffin">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Avocado toast -->
+  <article class="card breakfast vegan decaf" style="--p:9">
+    <input class="qty zero" type="radio" form="shop" name="p9" id="p9-0" aria-label="0 × Avocado toast" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p9" id="p9-1" aria-label="1 × Avocado toast" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p9" id="p9-2" aria-label="2 × Avocado toast" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p9" id="p9-3" aria-label="3 × Avocado toast" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p9" id="p9-4" aria-label="4 × Avocado toast" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p9" id="p9-5" aria-label="5 × Avocado toast" style="--n:5">
+    <div class="art r">
+      <button type="button" popovertarget="more9" aria-label="More about Avocado toast"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#toast"/></svg></button>
+      <label class="save" title="Save Avocado toast"><input type="checkbox" form="shop" id="save9" aria-label="Save Avocado toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more9">Avocado toast</button></h3>
+    <p>Sourdough, lime, radish, chilli</p>
+    <div class="tags"><span>Vegan</span><span>Caffeine free</span></div>
+    <div class="buy"><strong>$9</strong>
+<div class="step s9">
+  <span class="q q0"><label class="add" for="p9-1">Add to basket</label></span>
+  <span class="q q1"><label for="p9-0" title="One fewer Avocado toast">−</label><b>1</b><label for="p9-2" title="One more Avocado toast">+</label></span>
+  <span class="q q2"><label for="p9-1" title="One fewer Avocado toast">−</label><b>2</b><label for="p9-3" title="One more Avocado toast">+</label></span>
+  <span class="q q3"><label for="p9-2" title="One fewer Avocado toast">−</label><b>3</b><label for="p9-4" title="One more Avocado toast">+</label></span>
+  <span class="q q4"><label for="p9-3" title="One fewer Avocado toast">−</label><b>4</b><label for="p9-5" title="One more Avocado toast">+</label></span>
+  <span class="q q5"><label for="p9-4" title="One fewer Avocado toast">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Granola bowl -->
+  <article class="card breakfast decaf" style="--p:8">
+    <input class="qty zero" type="radio" form="shop" name="p10" id="p10-0" aria-label="0 × Granola bowl" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p10" id="p10-1" aria-label="1 × Granola bowl" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p10" id="p10-2" aria-label="2 × Granola bowl" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p10" id="p10-3" aria-label="3 × Granola bowl" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p10" id="p10-4" aria-label="4 × Granola bowl" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p10" id="p10-5" aria-label="5 × Granola bowl" style="--n:5">
+    <div class="art b">
+      <button type="button" popovertarget="more10" aria-label="More about Granola bowl"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#granola"/></svg></button>
+      <label class="save" title="Save Granola bowl"><input type="checkbox" form="shop" id="save10" aria-label="Save Granola bowl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more10">Granola bowl</button></h3>
+    <p>Yoghurt, berries, toasted oats</p>
+    <div class="tags"><span>Caffeine free</span></div>
+    <div class="buy"><strong>$8</strong>
+<div class="step s10">
+  <span class="q q0"><label class="add" for="p10-1">Add to basket</label></span>
+  <span class="q q1"><label for="p10-0" title="One fewer Granola bowl">−</label><b>1</b><label for="p10-2" title="One more Granola bowl">+</label></span>
+  <span class="q q2"><label for="p10-1" title="One fewer Granola bowl">−</label><b>2</b><label for="p10-3" title="One more Granola bowl">+</label></span>
+  <span class="q q3"><label for="p10-2" title="One fewer Granola bowl">−</label><b>3</b><label for="p10-4" title="One more Granola bowl">+</label></span>
+  <span class="q q4"><label for="p10-3" title="One fewer Granola bowl">−</label><b>4</b><label for="p10-5" title="One more Granola bowl">+</label></span>
+  <span class="q q5"><label for="p10-4" title="One fewer Granola bowl">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- House blend beans -->
+  <article class="card home vegan" style="--p:14">
+    <input class="qty zero" type="radio" form="shop" name="p11" id="p11-0" aria-label="0 × House blend beans" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p11" id="p11-1" aria-label="1 × House blend beans" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p11" id="p11-2" aria-label="2 × House blend beans" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p11" id="p11-3" aria-label="3 × House blend beans" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p11" id="p11-4" aria-label="4 × House blend beans" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p11" id="p11-5" aria-label="5 × House blend beans" style="--n:5">
+    <div class="art y">
+      <button type="button" popovertarget="more11" aria-label="More about House blend beans"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#beans"/></svg></button>
+      <label class="save" title="Save House blend beans"><input type="checkbox" form="shop" id="save11" aria-label="Save House blend beans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more11">House blend beans</button></h3>
+    <p>The coffee we pour, 250 g bag</p>
+    <div class="tags"><span>Vegan</span></div>
+    <div class="buy"><strong>$14</strong>
+<div class="step s11">
+  <span class="q q0"><label class="add" for="p11-1">Add to basket</label></span>
+  <span class="q q1"><label for="p11-0" title="One fewer House blend beans">−</label><b>1</b><label for="p11-2" title="One more House blend beans">+</label></span>
+  <span class="q q2"><label for="p11-1" title="One fewer House blend beans">−</label><b>2</b><label for="p11-3" title="One more House blend beans">+</label></span>
+  <span class="q q3"><label for="p11-2" title="One fewer House blend beans">−</label><b>3</b><label for="p11-4" title="One more House blend beans">+</label></span>
+  <span class="q q4"><label for="p11-3" title="One fewer House blend beans">−</label><b>4</b><label for="p11-5" title="One more House blend beans">+</label></span>
+  <span class="q q5"><label for="p11-4" title="One fewer House blend beans">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <!-- Cherry Cup mug -->
+  <article class="card home vegan decaf" style="--p:12">
+    <input class="qty zero" type="radio" form="shop" name="p12" id="p12-0" aria-label="0 × Cherry Cup mug" style="--n:0" checked>
+    <input class="qty" type="radio" form="shop" name="p12" id="p12-1" aria-label="1 × Cherry Cup mug" style="--n:1">
+    <input class="qty" type="radio" form="shop" name="p12" id="p12-2" aria-label="2 × Cherry Cup mug" style="--n:2">
+    <input class="qty" type="radio" form="shop" name="p12" id="p12-3" aria-label="3 × Cherry Cup mug" style="--n:3">
+    <input class="qty" type="radio" form="shop" name="p12" id="p12-4" aria-label="4 × Cherry Cup mug" style="--n:4">
+    <input class="qty" type="radio" form="shop" name="p12" id="p12-5" aria-label="5 × Cherry Cup mug" style="--n:5">
+    <div class="art p">
+      <button type="button" popovertarget="more12" aria-label="More about Cherry Cup mug"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mug"/></svg></button>
+      <label class="save" title="Save Cherry Cup mug"><input type="checkbox" form="shop" id="save12" aria-label="Save Cherry Cup mug"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C2 13 3 5 8 5c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 15z"/></svg></label>
+    </div>
+    <h3><button type="button" popovertarget="more12">Cherry Cup mug</button></h3>
+    <p>The stoneware mug from the bar</p>
+    <div class="tags"><span>Vegan</span><span>Caffeine free</span></div>
+    <div class="buy"><strong>$12</strong>
+<div class="step s12">
+  <span class="q q0"><label class="add" for="p12-1">Add to basket</label></span>
+  <span class="q q1"><label for="p12-0" title="One fewer Cherry Cup mug">−</label><b>1</b><label for="p12-2" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q2"><label for="p12-1" title="One fewer Cherry Cup mug">−</label><b>2</b><label for="p12-3" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q3"><label for="p12-2" title="One fewer Cherry Cup mug">−</label><b>3</b><label for="p12-4" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q4"><label for="p12-3" title="One fewer Cherry Cup mug">−</label><b>4</b><label for="p12-5" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q5"><label for="p12-4" title="One fewer Cherry Cup mug">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+  </article>
+
+  <p class="end">That’s everything matching your filters. <button type="reset" form="filters">Show the whole menu</button></p>
+</div>
+</section>
+
+<section class="how" id="how"><h2>How it works</h2>
+<ol><li><h3>Fill your basket</h3><p>Add up to 5 of each item. Prices include tax.</p></li>
+<li><h3>Pickup or delivery</h3><p>Pickup is free. Delivery is $4 within two miles.</p></li>
+<li><h3>Pay when you get it</h3><p>Cash or card, at the counter or at your door.</p></li></ol></section>
+
+<section class="visit" id="visit"><div><h2>Visit the café</h2><p>12 Orchard Street, on the corner by the park.<br>Call 555-0142</p></div>
+<dl><dt>Monday to Friday</dt><dd>7am to 6pm</dd><dt>Saturday</dt><dd>8am to 6pm</dd><dt>Sunday</dt><dd>9am to 4pm</dd></dl></section>
+</main>
+
+<!-- After the products in the source, because CSS counters only count what came before them -->
+<a class="basket" href="#cart" aria-label="Basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l4-6 4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Basket</span><b class="count"></b></a>
+
+<!-- ===== Basket ===== -->
+<section class="view" id="cart">
+  <h1>Your basket</h1>
+  <div class="empty"><svg class="pic" viewBox="0 0 200 160" aria-hidden="true"><use href="#mug"/></svg><p>Nothing in here yet.</p><a class="btn" href="#menu">Browse the menu</a></div>
+  <div class="cols full">
+    <div><ul>
+      <li class="line l1"><div class="art r"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#espresso"/></svg></div><div><h3>Espresso</h3><p>$3 each</p><label class="remove" for="p1-0">Remove</label></div>
+<div class="step s1">
+  <span class="q q0"><label class="add" for="p1-1">Add to basket</label></span>
+  <span class="q q1"><label for="p1-0" title="One fewer Espresso">−</label><b>1</b><label for="p1-2" title="One more Espresso">+</label><strong>$3</strong></span>
+  <span class="q q2"><label for="p1-1" title="One fewer Espresso">−</label><b>2</b><label for="p1-3" title="One more Espresso">+</label><strong>$6</strong></span>
+  <span class="q q3"><label for="p1-2" title="One fewer Espresso">−</label><b>3</b><label for="p1-4" title="One more Espresso">+</label><strong>$9</strong></span>
+  <span class="q q4"><label for="p1-3" title="One fewer Espresso">−</label><b>4</b><label for="p1-5" title="One more Espresso">+</label><strong>$12</strong></span>
+  <span class="q q5"><label for="p1-4" title="One fewer Espresso">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$15</strong></span>
+</div>
+      </li>
+      <li class="line l2"><div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#flatwhite"/></svg></div><div><h3>Flat white</h3><p>$5 each</p><label class="remove" for="p2-0">Remove</label></div>
+<div class="step s2">
+  <span class="q q0"><label class="add" for="p2-1">Add to basket</label></span>
+  <span class="q q1"><label for="p2-0" title="One fewer Flat white">−</label><b>1</b><label for="p2-2" title="One more Flat white">+</label><strong>$5</strong></span>
+  <span class="q q2"><label for="p2-1" title="One fewer Flat white">−</label><b>2</b><label for="p2-3" title="One more Flat white">+</label><strong>$10</strong></span>
+  <span class="q q3"><label for="p2-2" title="One fewer Flat white">−</label><b>3</b><label for="p2-4" title="One more Flat white">+</label><strong>$15</strong></span>
+  <span class="q q4"><label for="p2-3" title="One fewer Flat white">−</label><b>4</b><label for="p2-5" title="One more Flat white">+</label><strong>$20</strong></span>
+  <span class="q q5"><label for="p2-4" title="One fewer Flat white">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$25</strong></span>
+</div>
+      </li>
+      <li class="line l3"><div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#iced"/></svg></div><div><h3>Iced latte</h3><p>$6 each</p><label class="remove" for="p3-0">Remove</label></div>
+<div class="step s3">
+  <span class="q q0"><label class="add" for="p3-1">Add to basket</label></span>
+  <span class="q q1"><label for="p3-0" title="One fewer Iced latte">−</label><b>1</b><label for="p3-2" title="One more Iced latte">+</label><strong>$6</strong></span>
+  <span class="q q2"><label for="p3-1" title="One fewer Iced latte">−</label><b>2</b><label for="p3-3" title="One more Iced latte">+</label><strong>$12</strong></span>
+  <span class="q q3"><label for="p3-2" title="One fewer Iced latte">−</label><b>3</b><label for="p3-4" title="One more Iced latte">+</label><strong>$18</strong></span>
+  <span class="q q4"><label for="p3-3" title="One fewer Iced latte">−</label><b>4</b><label for="p3-5" title="One more Iced latte">+</label><strong>$24</strong></span>
+  <span class="q q5"><label for="p3-4" title="One fewer Iced latte">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$30</strong></span>
+</div>
+      </li>
+      <li class="line l4"><div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#chai"/></svg></div><div><h3>Masala chai</h3><p>$4 each</p><label class="remove" for="p4-0">Remove</label></div>
+<div class="step s4">
+  <span class="q q0"><label class="add" for="p4-1">Add to basket</label></span>
+  <span class="q q1"><label for="p4-0" title="One fewer Masala chai">−</label><b>1</b><label for="p4-2" title="One more Masala chai">+</label><strong>$4</strong></span>
+  <span class="q q2"><label for="p4-1" title="One fewer Masala chai">−</label><b>2</b><label for="p4-3" title="One more Masala chai">+</label><strong>$8</strong></span>
+  <span class="q q3"><label for="p4-2" title="One fewer Masala chai">−</label><b>3</b><label for="p4-4" title="One more Masala chai">+</label><strong>$12</strong></span>
+  <span class="q q4"><label for="p4-3" title="One fewer Masala chai">−</label><b>4</b><label for="p4-5" title="One more Masala chai">+</label><strong>$16</strong></span>
+  <span class="q q5"><label for="p4-4" title="One fewer Masala chai">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$20</strong></span>
+</div>
+      </li>
+      <li class="line l5"><div class="art w"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mint"/></svg></div><div><h3>Fresh mint tea</h3><p>$4 each</p><label class="remove" for="p5-0">Remove</label></div>
+<div class="step s5">
+  <span class="q q0"><label class="add" for="p5-1">Add to basket</label></span>
+  <span class="q q1"><label for="p5-0" title="One fewer Fresh mint tea">−</label><b>1</b><label for="p5-2" title="One more Fresh mint tea">+</label><strong>$4</strong></span>
+  <span class="q q2"><label for="p5-1" title="One fewer Fresh mint tea">−</label><b>2</b><label for="p5-3" title="One more Fresh mint tea">+</label><strong>$8</strong></span>
+  <span class="q q3"><label for="p5-2" title="One fewer Fresh mint tea">−</label><b>3</b><label for="p5-4" title="One more Fresh mint tea">+</label><strong>$12</strong></span>
+  <span class="q q4"><label for="p5-3" title="One fewer Fresh mint tea">−</label><b>4</b><label for="p5-5" title="One more Fresh mint tea">+</label><strong>$16</strong></span>
+  <span class="q q5"><label for="p5-4" title="One fewer Fresh mint tea">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$20</strong></span>
+</div>
+      </li>
+      <li class="line l6"><div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#croissant"/></svg></div><div><h3>Butter croissant</h3><p>$4 each</p><label class="remove" for="p6-0">Remove</label></div>
+<div class="step s6">
+  <span class="q q0"><label class="add" for="p6-1">Add to basket</label></span>
+  <span class="q q1"><label for="p6-0" title="One fewer Butter croissant">−</label><b>1</b><label for="p6-2" title="One more Butter croissant">+</label><strong>$4</strong></span>
+  <span class="q q2"><label for="p6-1" title="One fewer Butter croissant">−</label><b>2</b><label for="p6-3" title="One more Butter croissant">+</label><strong>$8</strong></span>
+  <span class="q q3"><label for="p6-2" title="One fewer Butter croissant">−</label><b>3</b><label for="p6-4" title="One more Butter croissant">+</label><strong>$12</strong></span>
+  <span class="q q4"><label for="p6-3" title="One fewer Butter croissant">−</label><b>4</b><label for="p6-5" title="One more Butter croissant">+</label><strong>$16</strong></span>
+  <span class="q q5"><label for="p6-4" title="One fewer Butter croissant">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$20</strong></span>
+</div>
+      </li>
+      <li class="line l7"><div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#pie"/></svg></div><div><h3>Cherry pie slice</h3><p>$6 each</p><label class="remove" for="p7-0">Remove</label></div>
+<div class="step s7">
+  <span class="q q0"><label class="add" for="p7-1">Add to basket</label></span>
+  <span class="q q1"><label for="p7-0" title="One fewer Cherry pie slice">−</label><b>1</b><label for="p7-2" title="One more Cherry pie slice">+</label><strong>$6</strong></span>
+  <span class="q q2"><label for="p7-1" title="One fewer Cherry pie slice">−</label><b>2</b><label for="p7-3" title="One more Cherry pie slice">+</label><strong>$12</strong></span>
+  <span class="q q3"><label for="p7-2" title="One fewer Cherry pie slice">−</label><b>3</b><label for="p7-4" title="One more Cherry pie slice">+</label><strong>$18</strong></span>
+  <span class="q q4"><label for="p7-3" title="One fewer Cherry pie slice">−</label><b>4</b><label for="p7-5" title="One more Cherry pie slice">+</label><strong>$24</strong></span>
+  <span class="q q5"><label for="p7-4" title="One fewer Cherry pie slice">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$30</strong></span>
+</div>
+      </li>
+      <li class="line l8"><div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#muffin"/></svg></div><div><h3>Blueberry muffin</h3><p>$4 each</p><label class="remove" for="p8-0">Remove</label></div>
+<div class="step s8">
+  <span class="q q0"><label class="add" for="p8-1">Add to basket</label></span>
+  <span class="q q1"><label for="p8-0" title="One fewer Blueberry muffin">−</label><b>1</b><label for="p8-2" title="One more Blueberry muffin">+</label><strong>$4</strong></span>
+  <span class="q q2"><label for="p8-1" title="One fewer Blueberry muffin">−</label><b>2</b><label for="p8-3" title="One more Blueberry muffin">+</label><strong>$8</strong></span>
+  <span class="q q3"><label for="p8-2" title="One fewer Blueberry muffin">−</label><b>3</b><label for="p8-4" title="One more Blueberry muffin">+</label><strong>$12</strong></span>
+  <span class="q q4"><label for="p8-3" title="One fewer Blueberry muffin">−</label><b>4</b><label for="p8-5" title="One more Blueberry muffin">+</label><strong>$16</strong></span>
+  <span class="q q5"><label for="p8-4" title="One fewer Blueberry muffin">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$20</strong></span>
+</div>
+      </li>
+      <li class="line l9"><div class="art r"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#toast"/></svg></div><div><h3>Avocado toast</h3><p>$9 each</p><label class="remove" for="p9-0">Remove</label></div>
+<div class="step s9">
+  <span class="q q0"><label class="add" for="p9-1">Add to basket</label></span>
+  <span class="q q1"><label for="p9-0" title="One fewer Avocado toast">−</label><b>1</b><label for="p9-2" title="One more Avocado toast">+</label><strong>$9</strong></span>
+  <span class="q q2"><label for="p9-1" title="One fewer Avocado toast">−</label><b>2</b><label for="p9-3" title="One more Avocado toast">+</label><strong>$18</strong></span>
+  <span class="q q3"><label for="p9-2" title="One fewer Avocado toast">−</label><b>3</b><label for="p9-4" title="One more Avocado toast">+</label><strong>$27</strong></span>
+  <span class="q q4"><label for="p9-3" title="One fewer Avocado toast">−</label><b>4</b><label for="p9-5" title="One more Avocado toast">+</label><strong>$36</strong></span>
+  <span class="q q5"><label for="p9-4" title="One fewer Avocado toast">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$45</strong></span>
+</div>
+      </li>
+      <li class="line l10"><div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#granola"/></svg></div><div><h3>Granola bowl</h3><p>$8 each</p><label class="remove" for="p10-0">Remove</label></div>
+<div class="step s10">
+  <span class="q q0"><label class="add" for="p10-1">Add to basket</label></span>
+  <span class="q q1"><label for="p10-0" title="One fewer Granola bowl">−</label><b>1</b><label for="p10-2" title="One more Granola bowl">+</label><strong>$8</strong></span>
+  <span class="q q2"><label for="p10-1" title="One fewer Granola bowl">−</label><b>2</b><label for="p10-3" title="One more Granola bowl">+</label><strong>$16</strong></span>
+  <span class="q q3"><label for="p10-2" title="One fewer Granola bowl">−</label><b>3</b><label for="p10-4" title="One more Granola bowl">+</label><strong>$24</strong></span>
+  <span class="q q4"><label for="p10-3" title="One fewer Granola bowl">−</label><b>4</b><label for="p10-5" title="One more Granola bowl">+</label><strong>$32</strong></span>
+  <span class="q q5"><label for="p10-4" title="One fewer Granola bowl">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$40</strong></span>
+</div>
+      </li>
+      <li class="line l11"><div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#beans"/></svg></div><div><h3>House blend beans</h3><p>$14 each</p><label class="remove" for="p11-0">Remove</label></div>
+<div class="step s11">
+  <span class="q q0"><label class="add" for="p11-1">Add to basket</label></span>
+  <span class="q q1"><label for="p11-0" title="One fewer House blend beans">−</label><b>1</b><label for="p11-2" title="One more House blend beans">+</label><strong>$14</strong></span>
+  <span class="q q2"><label for="p11-1" title="One fewer House blend beans">−</label><b>2</b><label for="p11-3" title="One more House blend beans">+</label><strong>$28</strong></span>
+  <span class="q q3"><label for="p11-2" title="One fewer House blend beans">−</label><b>3</b><label for="p11-4" title="One more House blend beans">+</label><strong>$42</strong></span>
+  <span class="q q4"><label for="p11-3" title="One fewer House blend beans">−</label><b>4</b><label for="p11-5" title="One more House blend beans">+</label><strong>$56</strong></span>
+  <span class="q q5"><label for="p11-4" title="One fewer House blend beans">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$70</strong></span>
+</div>
+      </li>
+      <li class="line l12"><div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mug"/></svg></div><div><h3>Cherry Cup mug</h3><p>$12 each</p><label class="remove" for="p12-0">Remove</label></div>
+<div class="step s12">
+  <span class="q q0"><label class="add" for="p12-1">Add to basket</label></span>
+  <span class="q q1"><label for="p12-0" title="One fewer Cherry Cup mug">−</label><b>1</b><label for="p12-2" title="One more Cherry Cup mug">+</label><strong>$12</strong></span>
+  <span class="q q2"><label for="p12-1" title="One fewer Cherry Cup mug">−</label><b>2</b><label for="p12-3" title="One more Cherry Cup mug">+</label><strong>$24</strong></span>
+  <span class="q q3"><label for="p12-2" title="One fewer Cherry Cup mug">−</label><b>3</b><label for="p12-4" title="One more Cherry Cup mug">+</label><strong>$36</strong></span>
+  <span class="q q4"><label for="p12-3" title="One fewer Cherry Cup mug">−</label><b>4</b><label for="p12-5" title="One more Cherry Cup mug">+</label><strong>$48</strong></span>
+  <span class="q q5"><label for="p12-4" title="One fewer Cherry Cup mug">−</label><b>5</b><span class="max" title="5 is the most per order">+</span><strong>$60</strong></span>
+</div>
+      </li>
+      </ul><button class="text" type="reset" form="shop">Empty basket and saved items</button></div>
+    <aside><p class="row"><span>Items</span><b class="count"></b></p><p class="row big"><span>Subtotal</span><b class="total"></b></p>
+      <a class="btn" href="#checkout">Go to checkout</a><a class="more" href="#menu">Keep shopping</a></aside>
+  </div>
+</section>
+
+<!-- ===== Checkout ===== -->
+<section class="view" id="checkout">
+  <h1>Checkout</h1>
+  <div class="empty"><p>Add something to your basket first.</p><a class="btn" href="#menu">Browse the menu</a></div>
+  <div class="cols full">
+    <form id="order" method="dialog">
+      <fieldset class="chips"><legend>How do you want it?</legend>
+        <label><input type="radio" name="way" id="pickup" checked>Pickup, free</label><label><input type="radio" name="way" id="delivery">Delivery, $4</label></fieldset>
+      <label class="field">Name<input id="name" autocomplete="name" required placeholder=" "></label>
+      <label class="field">Phone<input id="phone" type="tel" autocomplete="tel" required pattern="[0-9+\(\)\- ]{7,}" placeholder=" "><small>Enter at least 7 digits.</small></label>
+      <label class="field address">Delivery address<input id="address" autocomplete="street-address" placeholder=" "></label>
+      <label class="field">Time<select id="time"><option>As soon as possible</option><option>In 30 minutes</option><option>In 1 hour</option><option>In 2 hours</option></select></label>
+      <fieldset class="chips"><legend>Pay on arrival with</legend>
+        <label><input type="radio" name="pay" id="card" checked>Card</label><label><input type="radio" name="pay" id="cash">Cash</label></fieldset>
+      <label class="field">Promo code<input id="code" form="promo" required pattern="[Cc][Hh][Ee][Rr][Rr][Yy]2" placeholder="Try CHERRY2" autocomplete="off"><em class="ok">$2 off applied</em><em class="no">That code isn’t valid</em></label>
+    </form>
+    <aside><ul>
+          <li class="line l1"><span>Espresso</span><span class="s1"><span class="q q1">1 × $3</span><span class="q q2">2 × $3</span><span class="q q3">3 × $3</span><span class="q q4">4 × $3</span><span class="q q5">5 × $3</span></span></li>
+          <li class="line l2"><span>Flat white</span><span class="s2"><span class="q q1">1 × $5</span><span class="q q2">2 × $5</span><span class="q q3">3 × $5</span><span class="q q4">4 × $5</span><span class="q q5">5 × $5</span></span></li>
+          <li class="line l3"><span>Iced latte</span><span class="s3"><span class="q q1">1 × $6</span><span class="q q2">2 × $6</span><span class="q q3">3 × $6</span><span class="q q4">4 × $6</span><span class="q q5">5 × $6</span></span></li>
+          <li class="line l4"><span>Masala chai</span><span class="s4"><span class="q q1">1 × $4</span><span class="q q2">2 × $4</span><span class="q q3">3 × $4</span><span class="q q4">4 × $4</span><span class="q q5">5 × $4</span></span></li>
+          <li class="line l5"><span>Fresh mint tea</span><span class="s5"><span class="q q1">1 × $4</span><span class="q q2">2 × $4</span><span class="q q3">3 × $4</span><span class="q q4">4 × $4</span><span class="q q5">5 × $4</span></span></li>
+          <li class="line l6"><span>Butter croissant</span><span class="s6"><span class="q q1">1 × $4</span><span class="q q2">2 × $4</span><span class="q q3">3 × $4</span><span class="q q4">4 × $4</span><span class="q q5">5 × $4</span></span></li>
+          <li class="line l7"><span>Cherry pie slice</span><span class="s7"><span class="q q1">1 × $6</span><span class="q q2">2 × $6</span><span class="q q3">3 × $6</span><span class="q q4">4 × $6</span><span class="q q5">5 × $6</span></span></li>
+          <li class="line l8"><span>Blueberry muffin</span><span class="s8"><span class="q q1">1 × $4</span><span class="q q2">2 × $4</span><span class="q q3">3 × $4</span><span class="q q4">4 × $4</span><span class="q q5">5 × $4</span></span></li>
+          <li class="line l9"><span>Avocado toast</span><span class="s9"><span class="q q1">1 × $9</span><span class="q q2">2 × $9</span><span class="q q3">3 × $9</span><span class="q q4">4 × $9</span><span class="q q5">5 × $9</span></span></li>
+          <li class="line l10"><span>Granola bowl</span><span class="s10"><span class="q q1">1 × $8</span><span class="q q2">2 × $8</span><span class="q q3">3 × $8</span><span class="q q4">4 × $8</span><span class="q q5">5 × $8</span></span></li>
+          <li class="line l11"><span>House blend beans</span><span class="s11"><span class="q q1">1 × $14</span><span class="q q2">2 × $14</span><span class="q q3">3 × $14</span><span class="q q4">4 × $14</span><span class="q q5">5 × $14</span></span></li>
+          <li class="line l12"><span>Cherry Cup mug</span><span class="s12"><span class="q q1">1 × $12</span><span class="q q2">2 × $12</span><span class="q q3">3 × $12</span><span class="q q4">4 × $12</span><span class="q q5">5 × $12</span></span></li>
+      </ul>
+      <p class="row fee"><span>Delivery</span><b>$4</b></p><p class="row off"><span>Promo</span><b>−$2</b></p>
+      <p class="row big"><span>Total</span><b class="total"></b></p>
+      <a class="btn place" href="#done">Place order</a><button class="btn wait" form="order">Place order</button>
+      <p class="hint">Fill in your name and phone, plus an address for delivery, to place the order.</p>
+      <a class="more" href="#cart">Back to basket</a></aside>
+  </div>
+</section>
+
+<!-- ===== Confirmation ===== -->
+<section class="view" id="done">
+  <div class="empty"><p>There’s no order in progress.</p><a class="btn" href="#menu">Browse the menu</a></div>
+  <div class="thanks full"><svg class="pic" viewBox="0 0 200 160" aria-hidden="true"><use href="#flatwhite"/></svg>
+    <h1>Order placed, thank you</h1>
+    <p class="if-pickup">Your order will be waiting at the counter, 12 Orchard Street.</p><p class="if-delivery">We’ll bring your order to the address you gave.</p>
+    <p class="big">To pay on arrival: <b class="total"></b></p>
+    <p>This is a demo shop, so nothing was really sent or charged.</p>
+    <p><button class="btn" type="reset" form="shop">Clear this order</button></p></div>
+</section>
+
+<footer><span class="logo">Cherry Cup</span><p>Sample café: the name, menu, prices and address are made up.</p><nav><a href="#menu">Menu</a><a href="#cart">Basket</a><a href="#visit">Visit</a></nav></footer>
+
+<!-- ===== Product details (native HTML popovers) ===== -->
+<div class="pop" id="more1" popover role="dialog" aria-label="Espresso">
+  <div class="art r"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#espresso"/></svg></div>
+  <div class="info">
+    <h2>Espresso</h2>
+    <p>A double shot of our house blend, pulled short. Tastes of dark cherry and cocoa, and is best drunk within a minute or two.</p>
+    <dl><dt>Size</dt><dd>60 ml</dd><dt>Allergens</dt><dd>None</dd></dl>
+    <div class="buy"><strong>$3</strong>
+<div class="step s1">
+  <span class="q q0"><label class="add" for="p1-1">Add to basket</label></span>
+  <span class="q q1"><label for="p1-0" title="One fewer Espresso">−</label><b>1</b><label for="p1-2" title="One more Espresso">+</label></span>
+  <span class="q q2"><label for="p1-1" title="One fewer Espresso">−</label><b>2</b><label for="p1-3" title="One more Espresso">+</label></span>
+  <span class="q q3"><label for="p1-2" title="One fewer Espresso">−</label><b>3</b><label for="p1-4" title="One more Espresso">+</label></span>
+  <span class="q q4"><label for="p1-3" title="One fewer Espresso">−</label><b>4</b><label for="p1-5" title="One more Espresso">+</label></span>
+  <span class="q q5"><label for="p1-4" title="One fewer Espresso">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more1" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more2" popover role="dialog" aria-label="Flat white">
+  <div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#flatwhite"/></svg></div>
+  <div class="info">
+    <h2>Flat white</h2>
+    <p>Two shots with a thin layer of fine, glossy milk. Stronger than a latte and smaller than a cappuccino.</p>
+    <dl><dt>Size</dt><dd>180 ml</dd><dt>Allergens</dt><dd>Milk</dd></dl>
+    <div class="buy"><strong>$5</strong>
+<div class="step s2">
+  <span class="q q0"><label class="add" for="p2-1">Add to basket</label></span>
+  <span class="q q1"><label for="p2-0" title="One fewer Flat white">−</label><b>1</b><label for="p2-2" title="One more Flat white">+</label></span>
+  <span class="q q2"><label for="p2-1" title="One fewer Flat white">−</label><b>2</b><label for="p2-3" title="One more Flat white">+</label></span>
+  <span class="q q3"><label for="p2-2" title="One fewer Flat white">−</label><b>3</b><label for="p2-4" title="One more Flat white">+</label></span>
+  <span class="q q4"><label for="p2-3" title="One fewer Flat white">−</label><b>4</b><label for="p2-5" title="One more Flat white">+</label></span>
+  <span class="q q5"><label for="p2-4" title="One fewer Flat white">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more2" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more3" popover role="dialog" aria-label="Iced latte">
+  <div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#iced"/></svg></div>
+  <div class="info">
+    <h2>Iced latte</h2>
+    <p>A double shot poured over cold milk and ice in layers. Stir it before the first sip.</p>
+    <dl><dt>Size</dt><dd>350 ml</dd><dt>Allergens</dt><dd>Milk</dd></dl>
+    <div class="buy"><strong>$6</strong>
+<div class="step s3">
+  <span class="q q0"><label class="add" for="p3-1">Add to basket</label></span>
+  <span class="q q1"><label for="p3-0" title="One fewer Iced latte">−</label><b>1</b><label for="p3-2" title="One more Iced latte">+</label></span>
+  <span class="q q2"><label for="p3-1" title="One fewer Iced latte">−</label><b>2</b><label for="p3-3" title="One more Iced latte">+</label></span>
+  <span class="q q3"><label for="p3-2" title="One fewer Iced latte">−</label><b>3</b><label for="p3-4" title="One more Iced latte">+</label></span>
+  <span class="q q4"><label for="p3-3" title="One fewer Iced latte">−</label><b>4</b><label for="p3-5" title="One more Iced latte">+</label></span>
+  <span class="q q5"><label for="p3-4" title="One fewer Iced latte">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more3" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more4" popover role="dialog" aria-label="Masala chai">
+  <div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#chai"/></svg></div>
+  <div class="info">
+    <h2>Masala chai</h2>
+    <p>Black tea simmered slowly in milk with fresh ginger, cardamom, clove and a little sugar.</p>
+    <dl><dt>Size</dt><dd>220 ml</dd><dt>Allergens</dt><dd>Milk</dd></dl>
+    <div class="buy"><strong>$4</strong>
+<div class="step s4">
+  <span class="q q0"><label class="add" for="p4-1">Add to basket</label></span>
+  <span class="q q1"><label for="p4-0" title="One fewer Masala chai">−</label><b>1</b><label for="p4-2" title="One more Masala chai">+</label></span>
+  <span class="q q2"><label for="p4-1" title="One fewer Masala chai">−</label><b>2</b><label for="p4-3" title="One more Masala chai">+</label></span>
+  <span class="q q3"><label for="p4-2" title="One fewer Masala chai">−</label><b>3</b><label for="p4-4" title="One more Masala chai">+</label></span>
+  <span class="q q4"><label for="p4-3" title="One fewer Masala chai">−</label><b>4</b><label for="p4-5" title="One more Masala chai">+</label></span>
+  <span class="q q5"><label for="p4-4" title="One fewer Masala chai">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more4" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more5" popover role="dialog" aria-label="Fresh mint tea">
+  <div class="art w"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mint"/></svg></div>
+  <div class="info">
+    <h2>Fresh mint tea</h2>
+    <p>Fresh mint steeped in hot water, nothing else. Honey is on the counter if you want it.</p>
+    <dl><dt>Size</dt><dd>300 ml</dd><dt>Allergens</dt><dd>None</dd></dl>
+    <div class="buy"><strong>$4</strong>
+<div class="step s5">
+  <span class="q q0"><label class="add" for="p5-1">Add to basket</label></span>
+  <span class="q q1"><label for="p5-0" title="One fewer Fresh mint tea">−</label><b>1</b><label for="p5-2" title="One more Fresh mint tea">+</label></span>
+  <span class="q q2"><label for="p5-1" title="One fewer Fresh mint tea">−</label><b>2</b><label for="p5-3" title="One more Fresh mint tea">+</label></span>
+  <span class="q q3"><label for="p5-2" title="One fewer Fresh mint tea">−</label><b>3</b><label for="p5-4" title="One more Fresh mint tea">+</label></span>
+  <span class="q q4"><label for="p5-3" title="One fewer Fresh mint tea">−</label><b>4</b><label for="p5-5" title="One more Fresh mint tea">+</label></span>
+  <span class="q q5"><label for="p5-4" title="One fewer Fresh mint tea">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more5" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more6" popover role="dialog" aria-label="Butter croissant">
+  <div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#croissant"/></svg></div>
+  <div class="info">
+    <h2>Butter croissant</h2>
+    <p>Three days of folding and resting, then baked until properly brown. Ask for it warm.</p>
+    <dl><dt>Size</dt><dd>80 g</dd><dt>Allergens</dt><dd>Gluten, milk, egg</dd></dl>
+    <div class="buy"><strong>$4</strong>
+<div class="step s6">
+  <span class="q q0"><label class="add" for="p6-1">Add to basket</label></span>
+  <span class="q q1"><label for="p6-0" title="One fewer Butter croissant">−</label><b>1</b><label for="p6-2" title="One more Butter croissant">+</label></span>
+  <span class="q q2"><label for="p6-1" title="One fewer Butter croissant">−</label><b>2</b><label for="p6-3" title="One more Butter croissant">+</label></span>
+  <span class="q q3"><label for="p6-2" title="One fewer Butter croissant">−</label><b>3</b><label for="p6-4" title="One more Butter croissant">+</label></span>
+  <span class="q q4"><label for="p6-3" title="One fewer Butter croissant">−</label><b>4</b><label for="p6-5" title="One more Butter croissant">+</label></span>
+  <span class="q q5"><label for="p6-4" title="One fewer Butter croissant">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more6" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more7" popover role="dialog" aria-label="Cherry pie slice">
+  <div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#pie"/></svg></div>
+  <div class="info">
+    <h2>Cherry pie slice</h2>
+    <p>Sour cherries cooked down with a little vanilla under a butter lattice. The slice we are named after.</p>
+    <dl><dt>Size</dt><dd>150 g</dd><dt>Allergens</dt><dd>Gluten, milk, egg</dd></dl>
+    <div class="buy"><strong>$6</strong>
+<div class="step s7">
+  <span class="q q0"><label class="add" for="p7-1">Add to basket</label></span>
+  <span class="q q1"><label for="p7-0" title="One fewer Cherry pie slice">−</label><b>1</b><label for="p7-2" title="One more Cherry pie slice">+</label></span>
+  <span class="q q2"><label for="p7-1" title="One fewer Cherry pie slice">−</label><b>2</b><label for="p7-3" title="One more Cherry pie slice">+</label></span>
+  <span class="q q3"><label for="p7-2" title="One fewer Cherry pie slice">−</label><b>3</b><label for="p7-4" title="One more Cherry pie slice">+</label></span>
+  <span class="q q4"><label for="p7-3" title="One fewer Cherry pie slice">−</label><b>4</b><label for="p7-5" title="One more Cherry pie slice">+</label></span>
+  <span class="q q5"><label for="p7-4" title="One fewer Cherry pie slice">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more7" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more8" popover role="dialog" aria-label="Blueberry muffin">
+  <div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#muffin"/></svg></div>
+  <div class="info">
+    <h2>Blueberry muffin</h2>
+    <p>Made with oat milk and rapeseed oil, packed with blueberries and finished with crunchy sugar.</p>
+    <dl><dt>Size</dt><dd>110 g</dd><dt>Allergens</dt><dd>Gluten, oats</dd></dl>
+    <div class="buy"><strong>$4</strong>
+<div class="step s8">
+  <span class="q q0"><label class="add" for="p8-1">Add to basket</label></span>
+  <span class="q q1"><label for="p8-0" title="One fewer Blueberry muffin">−</label><b>1</b><label for="p8-2" title="One more Blueberry muffin">+</label></span>
+  <span class="q q2"><label for="p8-1" title="One fewer Blueberry muffin">−</label><b>2</b><label for="p8-3" title="One more Blueberry muffin">+</label></span>
+  <span class="q q3"><label for="p8-2" title="One fewer Blueberry muffin">−</label><b>3</b><label for="p8-4" title="One more Blueberry muffin">+</label></span>
+  <span class="q q4"><label for="p8-3" title="One fewer Blueberry muffin">−</label><b>4</b><label for="p8-5" title="One more Blueberry muffin">+</label></span>
+  <span class="q q5"><label for="p8-4" title="One fewer Blueberry muffin">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more8" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more9" popover role="dialog" aria-label="Avocado toast">
+  <div class="art r"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#toast"/></svg></div>
+  <div class="info">
+    <h2>Avocado toast</h2>
+    <p>Thick toasted sourdough with crushed avocado, lime, sliced radish and chilli flakes.</p>
+    <dl><dt>Size</dt><dd>220 g</dd><dt>Allergens</dt><dd>Gluten</dd></dl>
+    <div class="buy"><strong>$9</strong>
+<div class="step s9">
+  <span class="q q0"><label class="add" for="p9-1">Add to basket</label></span>
+  <span class="q q1"><label for="p9-0" title="One fewer Avocado toast">−</label><b>1</b><label for="p9-2" title="One more Avocado toast">+</label></span>
+  <span class="q q2"><label for="p9-1" title="One fewer Avocado toast">−</label><b>2</b><label for="p9-3" title="One more Avocado toast">+</label></span>
+  <span class="q q3"><label for="p9-2" title="One fewer Avocado toast">−</label><b>3</b><label for="p9-4" title="One more Avocado toast">+</label></span>
+  <span class="q q4"><label for="p9-3" title="One fewer Avocado toast">−</label><b>4</b><label for="p9-5" title="One more Avocado toast">+</label></span>
+  <span class="q q5"><label for="p9-4" title="One fewer Avocado toast">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more9" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more10" popover role="dialog" aria-label="Granola bowl">
+  <div class="art b"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#granola"/></svg></div>
+  <div class="info">
+    <h2>Granola bowl</h2>
+    <p>House granola baked with almonds and honey, over thick yoghurt with whatever berries are good.</p>
+    <dl><dt>Size</dt><dd>300 g</dd><dt>Allergens</dt><dd>Oats, nuts, milk</dd></dl>
+    <div class="buy"><strong>$8</strong>
+<div class="step s10">
+  <span class="q q0"><label class="add" for="p10-1">Add to basket</label></span>
+  <span class="q q1"><label for="p10-0" title="One fewer Granola bowl">−</label><b>1</b><label for="p10-2" title="One more Granola bowl">+</label></span>
+  <span class="q q2"><label for="p10-1" title="One fewer Granola bowl">−</label><b>2</b><label for="p10-3" title="One more Granola bowl">+</label></span>
+  <span class="q q3"><label for="p10-2" title="One fewer Granola bowl">−</label><b>3</b><label for="p10-4" title="One more Granola bowl">+</label></span>
+  <span class="q q4"><label for="p10-3" title="One fewer Granola bowl">−</label><b>4</b><label for="p10-5" title="One more Granola bowl">+</label></span>
+  <span class="q q5"><label for="p10-4" title="One fewer Granola bowl">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more10" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more11" popover role="dialog" aria-label="House blend beans">
+  <div class="art y"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#beans"/></svg></div>
+  <div class="info">
+    <h2>House blend beans</h2>
+    <p>Our everyday espresso blend as whole beans. Works just as well in a moka pot or French press.</p>
+    <dl><dt>Size</dt><dd>250 g</dd><dt>Allergens</dt><dd>None</dd></dl>
+    <div class="buy"><strong>$14</strong>
+<div class="step s11">
+  <span class="q q0"><label class="add" for="p11-1">Add to basket</label></span>
+  <span class="q q1"><label for="p11-0" title="One fewer House blend beans">−</label><b>1</b><label for="p11-2" title="One more House blend beans">+</label></span>
+  <span class="q q2"><label for="p11-1" title="One fewer House blend beans">−</label><b>2</b><label for="p11-3" title="One more House blend beans">+</label></span>
+  <span class="q q3"><label for="p11-2" title="One fewer House blend beans">−</label><b>3</b><label for="p11-4" title="One more House blend beans">+</label></span>
+  <span class="q q4"><label for="p11-3" title="One fewer House blend beans">−</label><b>4</b><label for="p11-5" title="One more House blend beans">+</label></span>
+  <span class="q q5"><label for="p11-4" title="One fewer House blend beans">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more11" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+<div class="pop" id="more12" popover role="dialog" aria-label="Cherry Cup mug">
+  <div class="art p"><svg class="pic " viewBox="0 0 200 160" aria-hidden="true"><use href="#mug"/></svg></div>
+  <div class="info">
+    <h2>Cherry Cup mug</h2>
+    <p>The same heavy pink stoneware mug we serve in. Safe in the dishwasher and the microwave.</p>
+    <dl><dt>Size</dt><dd>300 ml</dd><dt>Allergens</dt><dd>None</dd></dl>
+    <div class="buy"><strong>$12</strong>
+<div class="step s12">
+  <span class="q q0"><label class="add" for="p12-1">Add to basket</label></span>
+  <span class="q q1"><label for="p12-0" title="One fewer Cherry Cup mug">−</label><b>1</b><label for="p12-2" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q2"><label for="p12-1" title="One fewer Cherry Cup mug">−</label><b>2</b><label for="p12-3" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q3"><label for="p12-2" title="One fewer Cherry Cup mug">−</label><b>3</b><label for="p12-4" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q4"><label for="p12-3" title="One fewer Cherry Cup mug">−</label><b>4</b><label for="p12-5" title="One more Cherry Cup mug">+</label></span>
+  <span class="q q5"><label for="p12-4" title="One fewer Cherry Cup mug">−</label><b>5</b><span class="max" title="5 is the most per order">+</span></span>
+</div>
+    </div>
+    <button class="close" type="button" popovertarget="more12" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+
+</body>
+</html>
